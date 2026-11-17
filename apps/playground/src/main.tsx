@@ -36,6 +36,7 @@ type ModelName =
   | "sonnet-5.5"
   | "gpt-6.1-sol"
   | "sol-6.2-ultra"
+  | "astra-6.2-ultra"
   | "haiku-5.5"
   | "muse-wonder"
   | "fable-5.2"
@@ -318,6 +319,18 @@ const modelOptions: readonly ModelOption[] = [
       "Elementa displays four sculptures on brass-trimmed plinths: volumetric flames, a breaking wave, fractured rock, and a swirling tornado.",
     controls:
       "Click a sculpture or press 1–4 for a close-up, Esc for the overview, drag to orbit, scroll or pinch to zoom, Space to pause.",
+  },
+  {
+    label: "Astra 6.2 Ultra",
+    value: "astra-6.2-ultra",
+    provider: "openai",
+    effort: "Ultra",
+    effortDetail: "Effort tier: ultra",
+    duration: "39m 53s",
+    summary:
+      "Elemental Atlas exhibits a flame rising from hot coals, a curling wave with airborne spray, a floating alpine crag and a funnel of mist on four machined graphite plinths.",
+    controls:
+      "Click a sculpture or press 1–4 to inspect it. Drag to rotate, press Esc to return to the gallery, or use Space to pause and resume.",
   },
   {
     label: "Opus 5.5",

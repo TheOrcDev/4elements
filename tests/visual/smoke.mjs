@@ -25,6 +25,7 @@ const models = [
   "sonnet-5.5",
   "gpt-6.1-sol",
   "sol-6.2-ultra",
+  "astra-6.2-ultra",
   "haiku-5.5",
   "muse-wonder",
   "fable-5.2",

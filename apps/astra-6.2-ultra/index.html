@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101312">
+    <meta name="description" content="Explore four animated elemental sculptures in a real-time Three.js exhibition.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23111512'/%3E%3Cpath d='m20 6 15 9-15 9-15-9zM5 21l15 9 15-9M5 27l15 9 15-9' stroke='%23c5f77d' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+    <title>Elemental Atlas — Strata Lab</title>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="mast-inner">
+        <a href="#exhibition" class="brand" aria-label="Strata Lab exhibition">
+          <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true" fill="none"><path d="M18 2.5 33 11 18 19.6 3 11Zm-15 15L18 26l15-8.5M3 24l15 8.6L33 24" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+          <span>Strata<span class="brand-light">Lab</span></span>
+        </a>
+        <nav aria-label="Main navigation">
+          <a class="nav-link active" href="#exhibition">Exhibition</a>
+          <button class="nav-link" id="notes-button">Field notes</button>
+        </nav>
+        <div class="head-actions">
+          <button class="quiet-button" id="audio" aria-pressed="false"></button>
+          <span class="vline"></span>
+          <button class="icon-button" id="fullscreen" aria-label="Enter fullscreen" title="Enter fullscreen"></button>
+        </div>
+      </div>
+    </header>
+    <main class="content" id="exhibition">
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <div class="eyebrow"><span class="rule"></span> Interactive exhibition</div>
+          <h1 id="page-title">Elemental Atlas<span>.</span></h1>
+          <p>A real-time study of the four classical elements.</p>
+        </div>
+        <div class="collection-count"><span class="small-label">On display</span><span><b>04</b><i>/</i>04</span></div>
+      </section>
+      <section class="chamber" aria-label="Interactive elemental exhibition">
+        <div class="viewport">
+          <div id="scene-host"></div>
+          <div class="stage-head">
+            <div class="view-caption"><span class="registration" aria-hidden="true"></span><span id="view-name">Gallery view</span></div>
+            <div class="live" id="live"><span></span><b>Live simulation</b></div>
+          </div>
+          <div class="calibration" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <aside class="inspect-panel" id="inspect-panel" aria-live="polite" hidden></aside>
+          <div class="scene-fallback" id="scene-fallback" role="alert" hidden></div>
+        </div>
+        <div class="specimens" id="specimens" aria-label="Select a specimen"></div>
+        <div class="transport">
+          <div class="transport-left">
+            <button id="playback" class="playback" title="Pause simulation (Space)" aria-label="Pause simulation" aria-pressed="false"></button>
+            <label class="speed" title="Playback speed"><span class="small-label">Speed</span>
+              <span class="select-wrap"><select id="speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></span>
+            </label>
+            <span class="vline"></span>
+            <span id="clock" class="clock" aria-label="Simulation time">00:00</span>
+          </div>
+          <div class="transport-right">
+            <span class="drag-hint" id="drag-hint"></span>
+            <span class="vline"></span>
+            <button class="quiet-button" id="reset">Reset view</button>
+          </div>
+        </div>
+      </section>
+      <footer class="foot"><div><span class="key">1</span><span class="key-range">–</span><span class="key">4</span><span>Inspect element</span><span class="foot-spacer"></span><span class="key">Space</span><span>Pause</span></div><div class="engine"><i></i>WebGL renderer</div></footer>
+    </main>
+    <dialog id="notes" class="notes-dialog" aria-labelledby="notes-title">
+      <div class="notes-top"><div><div class="eyebrow"><span class="rule"></span> Specimen index</div><h2 id="notes-title">Field notes</h2></div><button class="icon-button close-notes" aria-label="Close field notes" autofocus></button></div>
+      <div id="notes-list"></div>
+    </dialog>
+  </body>
+</html>
