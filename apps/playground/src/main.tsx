@@ -35,6 +35,7 @@ type ModelName =
   | "opus-5.5"
   | "sonnet-5.5"
   | "gpt-6.1-sol"
+  | "sol-6.2-ultra"
   | "haiku-5.5"
   | "muse-wonder"
   | "fable-5.2"
@@ -305,6 +306,18 @@ const modelOptions: readonly ModelOption[] = [
       "Four procedural sculptures shown one at a time on a shared plinth, each beside its Latin name, qualities and a reference reading, with intensity and motion sliders, a PNG snapshot and an optional procedural ambience.",
     controls:
       "Pick a card or press 1–4 to switch sculpture, drag to orbit, scroll to zoom, Space to pause.",
+  },
+  {
+    label: "Sol 6.2 Ultra",
+    value: "sol-6.2-ultra",
+    provider: "openai",
+    effort: "Ultra",
+    effortDetail: "Effort tier: ultra",
+    duration: "14m 16s",
+    summary:
+      "Elementa displays four sculptures on brass-trimmed plinths: volumetric flames, a breaking wave, fractured rock, and a swirling tornado.",
+    controls:
+      "Click a sculpture or press 1–4 for a close-up, Esc for the overview, drag to orbit, scroll or pinch to zoom, Space to pause.",
   },
   {
     label: "Opus 5.5",

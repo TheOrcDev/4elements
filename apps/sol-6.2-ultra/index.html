@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0b0e" />
+    <meta name="description" content="Four elemental sculptures in motion. Explore fire, water, earth, and air in an immersive Three.js exhibition." />
+    <link rel="icon" href="/elementa.svg" type="image/svg+xml" />
+    <title>Elementa — The Four Elements</title>
+  </head>
+  <body>
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="icon-mark" viewBox="0 0 32 32">
+        <path d="M16 2.4 29.6 16 16 29.6 2.4 16 16 2.4Z M16 2.4v27.2M2.4 16h27.2M9.2 9.2l13.6 13.6m0-13.6L9.2 22.8"/>
+        <circle cx="16" cy="16" r="6.8"/>
+      </symbol>
+      <symbol id="icon-fire" viewBox="0 0 24 24"><path d="m12 4 8.5 15h-17L12 4Z"/></symbol>
+      <symbol id="icon-water" viewBox="0 0 24 24"><path d="m12 20 8.5-15h-17L12 20Z"/></symbol>
+      <symbol id="icon-earth" viewBox="0 0 24 24"><path d="m12 20 8.5-15h-17L12 20ZM6.6 11h10.8"/></symbol>
+      <symbol id="icon-air" viewBox="0 0 24 24"><path d="m12 4 8.5 15h-17L12 4ZM6.9 13h10.2"/></symbol>
+      <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol>
+      <symbol id="icon-play" viewBox="0 0 24 24"><path d="m9 5 10 7-10 7V5Z"/></symbol>
+      <symbol id="icon-expand" viewBox="0 0 24 24"><path d="M9 5H5v4m10-4h4v4M5 15v4h4m10-4v4h-4"/></symbol>
+      <symbol id="icon-collapse" viewBox="0 0 24 24"><path d="M5 9h4V5m10 4h-4V5M9 19v-4H5m10 4v-4h4"/></symbol>
+      <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+      <symbol id="icon-back" viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></symbol>
+      <symbol id="icon-orbit" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4.3" transform="rotate(-38 12 12)"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></symbol>
+    </svg>
+    <main id="exhibit" aria-label="Elementa interactive exhibition">
+      <canvas id="scene" aria-label="Interactive 3D scene with fire, water, earth, and air"></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+      <header class="masthead">
+        <a class="wordmark" href="./" aria-label="Elementa overview">
+          <svg aria-hidden="true"><use href="#icon-mark"></use></svg>
+          <span>ELEMENTA</span>
+        </a>
+        <div class="controls" aria-label="Scene controls">
+          <button id="pause" class="control" type="button" aria-label="Pause animation" title="Pause animation" disabled>
+            <svg aria-hidden="true"><use href="#icon-pause"></use></svg>
+          </button>
+          <button id="fullscreen" class="control" type="button" aria-label="Enter fullscreen" title="Enter fullscreen" hidden>
+            <svg aria-hidden="true"><use href="#icon-expand"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="intro">
+        <p class="eyebrow">An exhibition in motion</p>
+        <h1>The Four <em>Elements</em></h1>
+        <span class="title-rule" aria-hidden="true"><span></span></span>
+      </div>
+
+      <section class="detail" id="detail" aria-labelledby="detail-title" hidden>
+        <button id="overview" type="button">
+          <svg aria-hidden="true"><use href="#icon-back"></use></svg>
+          All elements
+        </button>
+        <svg class="detail-symbol" aria-hidden="true"><use href="#icon-fire"></use></svg>
+        <h2 id="detail-title"></h2>
+        <p id="detail-description"></p>
+      </section>
+
+      <nav class="elements" aria-label="Explore the elements">
+        <button type="button" class="element fire" data-element="0" aria-pressed="false" disabled>
+          <span class="element-glyph"><svg aria-hidden="true"><use href="#icon-fire"></use></svg></span>
+          <span class="element-name">Fire</span>
+          <svg class="element-arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+        </button>
+        <button type="button" class="element water" data-element="1" aria-pressed="false" disabled>
+          <span class="element-glyph"><svg aria-hidden="true"><use href="#icon-water"></use></svg></span>
+          <span class="element-name">Water</span>
+          <svg class="element-arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+        </button>
+        <button type="button" class="element earth" data-element="2" aria-pressed="false" disabled>
+          <span class="element-glyph"><svg aria-hidden="true"><use href="#icon-earth"></use></svg></span>
+          <span class="element-name">Earth</span>
+          <svg class="element-arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+        </button>
+        <button type="button" class="element air" data-element="3" aria-pressed="false" disabled>
+          <span class="element-glyph"><svg aria-hidden="true"><use href="#icon-air"></use></svg></span>
+          <span class="element-name">Air</span>
+          <svg class="element-arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+        </button>
+      </nav>
+
+      <footer class="footer">
+        <p class="scene-status"><span class="status-dot" aria-hidden="true"></span><span id="status-text">Live simulation</span></p>
+        <p class="orbit-hint"><svg aria-hidden="true"><use href="#icon-orbit"></use></svg><span class="desktop-hint">Drag to orbit <b>·</b> Scroll to zoom</span><span class="touch-hint">Drag to orbit <b>·</b> Pinch to zoom</span></p>
+        <p class="key-hint">1–4 Select element</p>
+      </footer>
+      <p id="notice" class="notice" role="status">Preparing the exhibition</p>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
