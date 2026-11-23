@@ -31,6 +31,7 @@ const models = [
   "fable-5.2",
   "gemini-4-argon",
   "gemini-4-carbon-high",
+  "neon-4-extra-high",
 ];
 const viewports = [
   { name: "desktop", width: 1440, height: 960 },

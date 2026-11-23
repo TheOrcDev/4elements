@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#05070d" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070d'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23d8b4fe' stroke-opacity='0.38' stroke-width='2'/%3E%3Ccircle cx='21' cy='21' r='6.5' fill='%23ff6a1a'/%3E%3Ccircle cx='43' cy='21' r='6.5' fill='%2300d4ff'/%3E%3Ccircle cx='21' cy='43' r='6.5' fill='%2334d399'/%3E%3Ccircle cx='43' cy='43' r='6.5' fill='%23a5e3ff'/%3E%3Cpolygon points='32,22 39,32 32,42 25,32' fill='%23d8b4fe'/%3E%3C/svg%3E"
+    />
+    <title>Four Elements — Elemental Sanctum</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg-obsidian: #05070d;
+        --text-primary: #eef2ff;
+        --text-muted: rgba(226, 232, 240, 0.72);
+        --font-display: 'Cinzel', 'Cormorant Garamond', 'Didot', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+        --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, system-ui, sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background-color: #05070d;
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        user-select: none;
+      }
+
+      #app {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background-color: #05070d;
+      }
+
+      #app canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        outline: none;
+      }
+
+      #hud-root {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="hud-root"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -41,7 +41,8 @@ type ModelName =
   | "muse-wonder"
   | "fable-5.2"
   | "gemini-4-argon"
-  | "gemini-4-carbon-high";
+  | "gemini-4-carbon-high"
+  | "neon-4-extra-high";
 
 type ModelProvider =
   | "openai"
@@ -69,6 +70,8 @@ interface ModelOption {
   /** Other models the run delegated to, when it did not work alone. */
   builtWith?: string;
   controls: string;
+  /** Reported run cost, when the entry records one. */
+  cost?: string;
   /** Wall-clock time the model took to produce its app. */
   duration: string;
   /**
@@ -419,6 +422,19 @@ const modelOptions: readonly ModelOption[] = [
     controls:
       "Click a realm or press 1–4 to enter it, 0 or Esc for all realms, drag to orbit, scroll to zoom, T for the tour, M for audio, H to hide the UI, Q for quality, Space for a surge.",
   },
+  {
+    label: "Neon 4 Extra High",
+    value: "neon-4-extra-high",
+    provider: "google",
+    effort: "Extra High",
+    effortDetail: "thinking_level: extra high",
+    duration: "59m",
+    cost: "$112",
+    summary:
+      "Aetherium holds Fire, Water, Earth and Air around a central Confluence Nexus in a floating obsidian Elemental Sanctum, with intensity sliders, quality tiers and optional procedural audio.",
+    controls:
+      "Drag to orbit, scroll to zoom, press 1–6 for camera presets, S to surge, T for the cinematic tour, Space to pause, H to hide the HUD.",
+  },
 ] as const;
 
 const defaultModel: ModelName = "opus-5";
@@ -546,6 +562,14 @@ function App() {
               </dt>
               <dd className="font-medium text-sm">{activeModel.duration}</dd>
             </div>
+            {activeModel.cost ? (
+              <div className="flex flex-col gap-0.5">
+                <dt className="font-bold text-muted-foreground text-xs uppercase tracking-normal">
+                  Cost
+                </dt>
+                <dd className="font-medium text-sm">{activeModel.cost}</dd>
+              </div>
+            ) : null}
             {activeModel.builtWith ? (
               <div className="col-span-2 flex flex-col gap-0.5">
                 <dt className="font-bold text-muted-foreground text-xs uppercase tracking-normal">
