@@ -1,0 +1,170 @@
+:root {
+  color-scheme: dark;
+  --pad: clamp(24px, 3.65vw, 88px);
+  --top: clamp(24px, 4.8vh, 60px);
+  --size: 44px;
+  --serif: 'Baskerville', 'Times New Roman', serif;
+  font-family: 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
+  background: #050608;
+  color: #f5f4f2;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+* { box-sizing: border-box }
+body, h1, p { margin: 0 }
+[hidden] { display: none !important }
+main, #scene { position: fixed; inset: 0; width: 100%; height: 100%; overflow: hidden }
+#scene { touch-action: none }
+header, .tools, .wordmark, .tool, #hint, .glyph { display: flex; align-items: center }
+header {
+  position: absolute;
+  top: max(var(--top), env(safe-area-inset-top));
+  left: var(--pad);
+  right: var(--pad);
+  z-index: 3;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.wordmark {
+  font: 500 17px/1 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .26em;
+  gap: 16px;
+}
+svg { flex-shrink: 0; stroke: currentColor; fill: none; stroke-width: 1.55 }
+.wordmark svg { stroke-width: 1.25 }
+button { cursor: pointer; color: inherit; background: none; padding: 0; font: inherit; border: 0; touch-action: manipulation }
+button:focus-visible { outline: 1px solid #fff9; outline-offset: 6px }
+.tools { gap: 12px; pointer-events: auto }
+.tool {
+  justify-content: center;
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: .015em;
+  color: #e6e5e5;
+  background: #ffffff04;
+  border: 1px solid #ffffff30;
+  border-radius: 100px;
+  width: var(--size);
+  height: var(--size);
+  transition: background .3s, border-color .3s, color .3s, transform .2s;
+}
+.tool svg { width: 20px; height: 20px }
+.tool:active { transform: scale(.93) }
+.tool .on, .activated .off { display: none }
+.activated .on { display: block }
+#sound, #back { width: auto; gap: 11px; padding: 0 19px }
+#sound svg { width: 19px; height: 19px }
+.wave path { transform-origin: center }
+#sound[aria-pressed=true] path { animation: level .85s infinite alternate ease-in-out }
+#sound[aria-pressed=true] path:nth-child(even) { animation-delay: -.6s }
+#sound[aria-pressed=true] path:nth-child(3n) { animation-duration: .53s }
+@keyframes level { from { transform: scaleY(.35) } to { transform: scaleY(1.05) } }
+#gallery, #viewer, #hint { opacity: 0; transition: opacity .55s }
+.ready #gallery, .ready #viewer, .ready #hint { opacity: 1 }
+.choice, #caption {
+  position: absolute;
+  text-align: center;
+  transform: translateX(-50%);
+  border-radius: 8px;
+}
+.choice { display: flex; align-items: end; justify-content: center }
+.label { display: flex; align-items: center; flex-direction: column; gap: clamp(12px, 1.75vh, 22px) }
+.name {
+  font: 400 clamp(23px, min(2.12vw, 4.25vh), 44px)/1.1 var(--serif);
+  text-transform: uppercase;
+  letter-spacing: .21em;
+  padding-left: .21em;
+  text-shadow: 0 2px 6px #000;
+  transition: color .45s;
+}
+.glyph { color: var(--color); justify-content: center; gap: 12px }
+.glyph svg {
+  width: clamp(23px, 1.85vw, 32px);
+  height: auto;
+  stroke-linejoin: round;
+  stroke-width: 1.45;
+  filter: drop-shadow(0 0 7px color-mix(in srgb, currentColor 50%, transparent));
+  transition: transform .45s;
+}
+.glyph::before, .glyph::after {
+  content: '';
+  width: clamp(24px, 3.1vw, 60px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor);
+  opacity: .48;
+  transition: width .45s, opacity .45s;
+}
+.glyph::after { transform: rotate(180deg) }
+#hint {
+  position: absolute;
+  justify-content: center;
+  width: 100%;
+  gap: 10px;
+  bottom: max(5.1vh, env(safe-area-inset-bottom));
+  font-size: 13px;
+  letter-spacing: .045em;
+  color: #a4a4ab;
+  pointer-events: none;
+}
+#hint svg { width: 17px; height: 17px; stroke-width: 1.6 }
+#viewer button { position: absolute; z-index: 2 }
+#back { left: var(--pad); top: calc(var(--top) + var(--size) + 22px); background: #08090c33 }
+#back svg { width: 18px }
+.cycle { top: calc(var(--center-y) - var(--size)/2) }
+#prev { left: var(--pad) }
+#next { right: var(--pad) }
+#caption { left: 50%; pointer-events: none }
+.ready #gallery .label, #caption .label { animation: appear .42s .25s both }
+#caption .name { font-size: clamp(29px, 4.9vh, 56px) }
+#viewer:not([hidden]) ~ #hint .pointer { display: none }
+.inspect #scene { cursor: grab }
+.inspect #scene:active { cursor: grabbing }
+.notice {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #bbb;
+  font-size: 14px;
+  letter-spacing: .06em;
+  animation: appear .4s .35s both;
+}
+.ready .notice { display: none }
+@keyframes appear { from { opacity: 0 } to { opacity: 1 } }
+@media (hover: hover) {
+  .tool:hover { background: #ffffff13; border-color: #ffffff68; color: #fff }
+  .choice:hover .name { color: var(--color) }
+  .choice:hover .glyph svg { transform: translateY(-2px) scale(1.1) }
+  .choice:hover .glyph::before, .choice:hover .glyph::after { width: 4.3vw; opacity: .88 }
+}
+@media (max-aspect-ratio: 11/10) {
+  .name { font-size: clamp(18px, 3.1vmin, 31px) }
+  .label { gap: 9px }
+  .glyph svg { width: clamp(19px, 3vmin, 28px) }
+}
+@media (max-width: 650px), (max-height: 560px) {
+  :root { --pad: 5vw; --top: 3.7vh; --size: 37px }
+  .tools { gap: 7px }
+  .wordmark { font-size: 12px; gap: 9px; letter-spacing: .21em }
+  .wordmark svg { width: 29px; height: 29px }
+  #sound { width: var(--size); padding: 0 }
+  #sound[aria-pressed=true] { color: #111; background: #fff }
+  #sound span { display: none }
+  #hint { bottom: max(3.2vh, env(safe-area-inset-bottom)); font-size: 11px }
+  #back { font-size: 12px; top: calc(var(--top) + var(--size) + 14px); gap: 8px; padding: 0 13px }
+  .tool svg, #sound svg { width: 17px; height: 17px }
+}
+@media (max-height: 560px) {
+  :root { --size: 32px; --pad: 3vw }
+  .name, #caption .name { font-size: clamp(14px, 4.6vh, 22px) }
+  .glyph svg { width: 17px }
+  .label { gap: 5px }
+  #hint { bottom: 3vh; font-size: 10px }
+  .glyph { gap: 6px }
+  .glyph::before, .glyph::after { width: 18px }
+}
+@media (max-height: 375px) { #hint { display: none } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important } }

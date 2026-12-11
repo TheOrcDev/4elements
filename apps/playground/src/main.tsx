@@ -37,6 +37,7 @@ type ModelName =
   | "gpt-6.1-sol"
   | "sol-6.2-ultra"
   | "astra-6.2-ultra"
+  | "astra-6.3-max"
   | "haiku-5.5"
   | "muse-wonder"
   | "fable-5.2"
@@ -334,6 +335,18 @@ const modelOptions: readonly ModelOption[] = [
       "Elemental Atlas exhibits a flame rising from hot coals, a curling wave with airborne spray, a floating alpine crag and a funnel of mist on four machined graphite plinths.",
     controls:
       "Click a sculpture or press 1–4 to inspect it. Drag to rotate, press Esc to return to the gallery, or use Space to pause and resume.",
+  },
+  {
+    label: "Astra 6.3 Max",
+    value: "astra-6.3-max",
+    provider: "openai",
+    effort: "Max",
+    effortDetail: "Effort tier: max",
+    duration: "11m 9s",
+    summary:
+      "A flame sheds sparks beside a sphere of splashing water, a mossy rock and swirling ribbons of air. Each sculpture has its own sound in close-up.",
+    controls:
+      "Click an element or press 1–4 to explore it. Drag to rotate, use ← and → to switch elements, and press Esc to return. Space pauses motion and M toggles sound.",
   },
   {
     label: "Opus 5.5",

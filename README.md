@@ -27,6 +27,7 @@
 | GPT-6.1 Sol | Ultra | 13m 22s | [`apps/gpt-6.1-sol`](apps/gpt-6.1-sol) |
 | Sol 6.2 Ultra | Ultra | 14m 16s | [`apps/sol-6.2-ultra`](apps/sol-6.2-ultra) |
 | Astra 6.2 Ultra | Ultra | 39m 53s | [`apps/astra-6.2-ultra`](apps/astra-6.2-ultra) |
+| Astra 6.3 Max | Max | 11m 9s | [`apps/astra-6.3-max`](apps/astra-6.3-max) |
 | GPT-6 Astra | Ultra | 21m 52s | [`apps/gpt-6-astra`](apps/gpt-6-astra) |
 | Sol Ultra | Ultra | 25m | [`apps/sol-ultra`](apps/sol-ultra) |
 | Gemini 3.8 Flash | High | 35m 56s | [`apps/gemini-3.8-flash`](apps/gemini-3.8-flash) |
@@ -36,7 +37,7 @@
 | Neon 4 Extra High | Extra High | 59m ($112) | [`apps/neon-4-extra-high`](apps/neon-4-extra-high) |
 | Muse Wonder | High | 3m 44s, one API call with no tools | [`apps/muse-wonder`](apps/muse-wonder) |
 
-Every model except Muse Wonder ran at the highest reasoning setting it offers, so the times are comparable as "best effort", not as like-for-like compute. For Opus 5, Opus 5.5, Fable 5, Fable 5.1, Fable 5.2, Sonnet 5 and Sonnet 5.5 that is thinking effort `max`. Kimi K3 uses [`reasoning_effort`](https://platform.kimi.ai/docs/guide/use-kimi-k2-thinking-model) at `max`, the top of its `low` / `high` / `max` range. Grok 4.5 uses [`reasoning_effort`](https://docs.x.ai/developers/grok-4-5) at `high`, the top of its `low` / `medium` / `high` range. Grok 4.7 ran at extra high, above that range. Terra Ultra, Sol Ultra, GPT-6.1 Sol Ultra, Sol 6.2 Ultra, Astra 6.2 Ultra, Haiku 5.5 Ultra, Luna Extra High, Neon 4 Extra High and GLM 5.2 Max name their tier in the model name itself. The Gemini entries use [`thinking_level`](https://ai.google.dev/gemini-api/docs/gemini-3) at `high`, the top of their `low` / `high` range, except Neon 4 Extra High, which ran at extra high. Muse Wonder ran at reasoning effort `high`, one step below `xhigh`, the top of its `minimal` / `low` / `medium` / `high` / `xhigh` range. Time to build is wall-clock from the brief to a working app.
+Every model except Muse Wonder ran at the highest reasoning setting it offers, so the times are comparable as "best effort", not as like-for-like compute. For Opus 5, Opus 5.5, Fable 5, Fable 5.1, Fable 5.2, Sonnet 5 and Sonnet 5.5 that is thinking effort `max`. Kimi K3 uses [`reasoning_effort`](https://platform.kimi.ai/docs/guide/use-kimi-k2-thinking-model) at `max`, the top of its `low` / `high` / `max` range. Grok 4.5 uses [`reasoning_effort`](https://docs.x.ai/developers/grok-4-5) at `high`, the top of its `low` / `medium` / `high` range. Grok 4.7 ran at extra high, above that range. Terra Ultra, Sol Ultra, GPT-6.1 Sol Ultra, Sol 6.2 Ultra, Astra 6.2 Ultra, Astra 6.3 Max, Haiku 5.5 Ultra, Luna Extra High, Neon 4 Extra High and GLM 5.2 Max name their tier in the model name itself. The Gemini entries use [`thinking_level`](https://ai.google.dev/gemini-api/docs/gemini-3) at `high`, the top of their `low` / `high` range, except Neon 4 Extra High, which ran at extra high. Muse Wonder ran at reasoning effort `high`, one step below `xhigh`, the top of its `minimal` / `low` / `medium` / `high` / `xhigh` range. Time to build is wall-clock from the brief to a working app.
 
 **Opus 5** puts all four elements on one stage, each on its own custom GLSL shader: a volumetric raymarched flame, a refracting swell, ridged terrain with magma in the cracks, and 50k particles integrating a curl field.
 
@@ -89,6 +90,8 @@ Every model except Muse Wonder ran at the highest reasoning setting it offers, s
 **Sol 6.2 Ultra** presents Elementa, an exhibition with four sculptures on brass-trimmed plinths: volumetric fire, a breaking wave, fractured rock, and a rotating tornado, with close-up views for each element.
 
 **Astra 6.2 Ultra** builds Elemental Atlas, a gallery of four animated specimens on machined graphite plinths. Embers rise from a coal bed, spray breaks off a curling wave, a pine-covered crag floats above its loose stones, and mist traces a twisting funnel.
+
+**Astra 6.3 Max** places four sculptures above a reflective floor. Sparks rise from the flame, droplets break away from a sphere of water, grass grows on a floating rock, and ribbons trace the wind. Select a sculpture to rotate it and hear its sound.
 
 **GPT-6 Astra** frames the elements as an editorial observatory, with a card index, an atmosphere slider driving element intensity, and pause and reset over a live FPS readout.
 
@@ -192,6 +195,7 @@ apps/gpt-6-luna       GPT-6 Luna's Four Elements app
 apps/gpt-6.1-sol      GPT-6.1 Sol's Four Elements app
 apps/sol-6.2-ultra    Sol 6.2 Ultra's Four Elements app
 apps/astra-6.2-ultra  Astra 6.2 Ultra's Four Elements app
+apps/astra-6.3-max    Astra 6.3 Max's Four Elements app
 apps/muse-wonder      Muse Wonder's Four Elements app
 tests/visual          Playwright smoke test and generated screenshots
 ```

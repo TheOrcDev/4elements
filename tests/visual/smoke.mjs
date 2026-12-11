@@ -26,6 +26,7 @@ const models = [
   "gpt-6.1-sol",
   "sol-6.2-ultra",
   "astra-6.2-ultra",
+  "astra-6.3-max",
   "haiku-5.5",
   "muse-wonder",
   "fable-5.2",

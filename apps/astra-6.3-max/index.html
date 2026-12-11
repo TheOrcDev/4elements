@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#050608" />
+    <title>Elementa · The Four Elements</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' rx='8' fill='%23050608'/%3E%3Cpath d='M21 3 39 21 21 39 3 21Z M21 3V39M3 21H39M10 10Q21 21 32 10Q21 21 32 32Q21 21 10 32Q21 21 10 10Z' stroke='%23eee' fill='none'/%3E%3C/svg%3E">
+  </head>
+  <body>
+    <main>
+      <canvas id="scene" aria-label="Animated 3D sculptures of fire, water, earth and air"></canvas>
+      <header>
+        <h1 class="wordmark">
+          <svg width="40" height="40" viewBox="0 0 42 42" stroke-width="1.25" aria-hidden="true">
+            <path d="M21 1 32 21 21 41 10 21Z M1 21 21 10 41 21 21 32Z"/>
+            <path d="M7 7 28 14 35 35 14 28Z M35 7 28 28 7 35 14 14Z"/>
+            <path d="M21 10Q22 20 32 21Q22 22 21 32Q20 22 10 21Q20 20 21 10" fill="currentColor" stroke="none"/>
+          </svg>
+          Elementa
+        </h1>
+        <nav class="tools" aria-label="Scene controls">
+          <button id="sound" class="tool" aria-pressed="false" title="Toggle sound (M)" aria-label="Sound">
+            <svg class="wave" viewBox="0 0 24 24" stroke-linecap="round" aria-hidden="true">
+              <path d="M2 10v4"/><path d="M6 7v10"/><path d="M10 3v18"/><path d="M14 8v8"/><path d="M18 5v14"/><path d="M22 10v4"/>
+            </svg>
+            <span>Sound off</span>
+          </button>
+          <button id="pause" class="tool" aria-label="Pause motion" title="Pause motion (Space)">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="off" d="M8.5 5.5V18.5M15.5 5.5V18.5" stroke-width="2.3" stroke-linecap="round" />
+              <path class="on" d="M7 4.5 19 12 7 19.5Z" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button id="expand" class="tool" aria-label="Enter fullscreen" title="Enter fullscreen (F)">
+            <svg viewBox="0 0 24 24" aria-hidden="true" stroke-linejoin="round">
+              <path class="off" d="M3 9V4h5 M16 4h5v5 M21 15v5h-5 M8 20H3v-5"/>
+              <path class="on" d="M8 4v5H3 M21 9h-5V4 M16 20v-5h5 M3 15h5v5"/>
+            </svg>
+          </button>
+        </nav>
+      </header>
+      <section id="gallery" aria-label="Explore the elements"></section>
+      <section id="viewer" aria-label="Inspect element" hidden>
+        <button id="back" class="tool">
+          <svg viewBox="0 0 24 24"><path d="M10 5 3 12l7 7M3 12H22"/></svg>
+          All elements
+        </button>
+        <button id="prev" class="tool cycle" aria-label="Previous element" title="Previous element (←)">
+          <svg viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></svg>
+        </button>
+        <button id="next" class="tool cycle" aria-label="Next element" title="Next element (→)">
+          <svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg>
+        </button>
+        <div id="caption" aria-live="polite"></div>
+      </section>
+      <div id="hint" aria-hidden="true">
+        <svg class="pointer" viewBox="0 0 24 24" stroke-linejoin="round">
+          <path d="M5 4 19 12 12 13 9 20Z M3 1 2 0 M1 6H0 M9 2l1-2" />
+        </svg>
+        <span>Select an element to explore</span>
+      </div>
+      <p class="notice" role="status">Preparing the elements…</p>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
