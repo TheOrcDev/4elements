@@ -38,6 +38,7 @@ type ModelName =
   | "sol-6.2-ultra"
   | "astra-6.2-ultra"
   | "astra-6.3-max"
+  | "gpt-6.3-astra"
   | "haiku-5.5"
   | "muse-wonder"
   | "fable-5.2"
@@ -349,6 +350,18 @@ const modelOptions: readonly ModelOption[] = [
       "Click an element or press 1–4 to explore it. Drag to rotate, use ← and → to switch elements, and press Esc to return. Space pauses motion and M toggles sound.",
   },
   {
+    label: "GPT-6.3 Astra",
+    value: "gpt-6.3-astra",
+    provider: "openai",
+    effort: "Max",
+    effortDetail: "Effort tier: max",
+    duration: "12m 35s",
+    summary:
+      "Leviathan carries a forest through the clouds. Koi swim up its waterfalls, gulls circle its breath and its tail burns like a comet.",
+    controls:
+      "Click an element or press 1–4, Esc for the overview. Drag to orbit, scroll or pinch to zoom, hold to awaken. T tours, M toggles sound and Space pauses.",
+  },
+  {
     label: "Opus 5.5",
     value: "opus-5.5",
     provider: "anthropic",
@@ -640,6 +653,10 @@ function App() {
   );
 }
 
+// Vite preview has no Vercel Insights endpoint on loopback.
+const isLoopback = ["localhost", "127.0.0.1", "[::1]"].includes(
+  window.location.hostname
+);
 const rootElement = document.getElementById("root");
 
 if (!rootElement) {
@@ -650,7 +667,7 @@ createRoot(rootElement).render(
   <StrictMode>
     <NuqsAdapter>
       <App />
-      <Analytics />
+      {isLoopback ? null : <Analytics />}
     </NuqsAdapter>
   </StrictMode>
 );

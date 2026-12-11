@@ -33,6 +33,7 @@ const models = [
   "gemini-4-argon",
   "gemini-4-carbon-high",
   "neon-4-extra-high",
+  "gpt-6.3-astra",
 ];
 const viewports = [
   { name: "desktop", width: 1440, height: 960 },

@@ -1,0 +1,74 @@
+@import '@fontsource/cinzel/latin-500.css';
+* {box-sizing:border-box}
+:root {color:#fff3dc; background:#0b1528; font:500 14px Cinzel, Georgia, serif; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent}
+body {margin:0; overflow:hidden}
+canvas {display:block; width:100vw; height:100dvh; touch-action:none; -webkit-touch-callout:none; cursor:grab}
+canvas:active {cursor:grabbing}
+header,footer {position:fixed; z-index:1; display:flex; pointer-events:none; width:100%; align-items:center}
+header {inset:0 0 auto; justify-content:space-between; padding:clamp(20px,3.8vh,44px) 3vw 7vh; background:linear-gradient(#050c1d9e,transparent)}
+.brand,.actions,nav,button,.hint {display:flex; align-items:center; justify-content:center}
+.brand {gap:14px; text-shadow:0 2px 10px #061625}
+svg {display:block; fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; width:21px; stroke-width:1.55}
+.brand svg {color:#ffdc94; width:58px; stroke-width:1.2}
+h1 {margin:0; font-size:clamp(20px,1.77vw,32px); line-height:1.22; text-transform:uppercase; letter-spacing:.16em; font-weight:500}
+.subtitle,.hint {font:500 10px system-ui,sans-serif; text-transform:uppercase; letter-spacing:.32em}
+.subtitle {margin-top:4px; color:#f8dda6}
+.actions {gap:9px}
+button {border:none; padding:0; background:none; cursor:pointer; font:inherit; color:inherit; pointer-events:auto; transition:background .3s,color .3s,transform .3s}
+button:focus-visible {outline:2px solid #fff1a5; outline-offset:3px}
+.actions button {width:44px; height:44px; border:1px solid #ffebbf59; border-radius:40px; background:#0716278f; backdrop-filter:blur(12px)}
+.actions button:hover,.actions button[aria-pressed=true] {color:#ffda8b; background:#253344ce; border-color:#ffdc92}
+#pause svg {stroke-width:2}
+#sound svg {stroke-width:1.7}
+#sound .off {stroke:#ffdea0; filter:drop-shadow(0 1.5px 0 #071627)}
+.on,[aria-pressed=true] .off {display:none}
+[aria-pressed=true] .on {display:block}
+#tour {width:auto; padding:0 18px; gap:9px; font-size:13px; letter-spacing:.1em; text-transform:uppercase}
+#tour svg {width:17px}
+footer {inset:auto 0 0; flex-direction:column; padding:8vh 0 max(2.6vh,12px); gap:17px; background:linear-gradient(transparent,#030c1bba)}
+nav {pointer-events:auto; background:linear-gradient(165deg,#172339d9,#051223eb); border:1px solid #edd19573; backdrop-filter:blur(16px); border-radius:60px; padding:6px 12px; box-shadow:0 6px 40px #01061366,inset 0 1px 14px #bcd8e70f}
+nav button {height:55px; gap:11px; font-size:15px; letter-spacing:.09em; text-transform:uppercase; border-radius:40px; width:clamp(118px,9vw,162px)}
+nav svg {width:28px; color:var(--hue); filter:drop-shadow(0 0 8px color-mix(in srgb,var(--hue) 45%,transparent)); stroke:none}
+nav .wind {stroke:currentColor; stroke-width:2.1}
+nav button:hover,nav [aria-pressed=true] {color:var(--hue); background:color-mix(in srgb,var(--hue) 12%,transparent)}
+nav button:hover {transform:translateY(-2px)}
+nav [data-id="0"] {width:60px; height:60px; margin:0 8px; border:1px solid #ebc88244; color:#e7cca6}
+nav [data-id="0"][aria-pressed=true] {border-color:#edc783aa}
+nav .compass {width:50px; stroke:currentColor; stroke-width:1.05}
+.hint {gap:15px; font-size:10px; letter-spacing:.23em; text-shadow:0 1px 4px #000; color:#f1ece2e6}
+.hint i {width:4px; height:4px; background:#f6d69d; transform:rotate(45deg)}
+.caption {font-size:clamp(22px,2.1vw,38px); letter-spacing:.13em; text-shadow:0 2px 14px #031225,0 1px 4px #061429; text-align:center}
+.caption:empty {display:none}
+#charge {position:fixed; pointer-events:none; border-radius:50%; width:58px; height:58px; margin:-29px; border:1px solid #ffe4a8; opacity:0; transform:scale(.3); transition:opacity .3s,transform .45s}
+#charge.active {opacity:1; transform:scale(1.3); box-shadow:0 0 24px #ffd58888,inset 0 0 17px #ffd58888}
+@media(max-width:730px),(max-height:590px){
+  header {padding:18px 4% 48px}
+  .brand {gap:7px}
+  .brand svg {width:36px}
+  h1 {font-size:17px; letter-spacing:.11em}
+  .subtitle {font-size:7px; letter-spacing:.23em; margin-top:1px}
+  .actions {gap:5px}
+  .actions button,#tour {padding:0; width:35px; height:35px}
+  .actions svg {width:17px}
+  #tour span {display:none}
+  footer {gap:14px; padding-bottom:max(16px,env(safe-area-inset-bottom))}
+  nav {padding:4px 6px}
+  nav button {flex-direction:column; font-size:10px; letter-spacing:.05em; width:clamp(52px,18vw,84px); gap:4px; height:58px}
+  nav svg {width:24px}
+  nav [data-id="0"] {width:46px; height:46px; margin:0 3px}
+  nav .compass {width:38px}
+  .hint {font-size:8px; letter-spacing:.16em}
+}
+@media(max-height:590px){
+  header {padding:10px 3% 30px}
+  footer {padding-bottom:9px; gap:6px}
+  .caption,.hint {display:none}
+  nav button {height:44px; font-size:9px; gap:1px}
+  nav svg {width:20px}
+  nav [data-id="0"] {width:38px;height:38px}
+  nav .compass {width:30px}
+}
+@media(max-width:350px){
+  .brand svg {display:none}
+  nav button {width:16vw}
+}

@@ -1,0 +1,18 @@
+{
+  "name": "@4elements/gpt-6.3-astra",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "0.180.0",
+    "@fontsource/cinzel": "^5.2.5"
+  },
+  "devDependencies": {
+    "vite": "^6.1.0"
+  }
+}

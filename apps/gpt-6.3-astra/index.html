@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="data:,">
+  <title>Leviathan • Four Elements</title>
+</head>
+<body>
+  <canvas aria-label="A celestial whale carrying a mountain forest through a sea of clouds"></canvas>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="25" stroke-dasharray="1 3.9"/>
+        <circle cx="32" cy="32" r="21"/>
+        <path d="M32 0v15M32 49v15M0 32h10m44 0h10M14 19l-4-4m40 4 4-4M14 45l-4 4m40-4 4 4"/>
+        <path d="M32 47Q31 27 9 23Q25 23 32 30Q39 23 55 23Q33 27 32 47" fill="currentColor"/>
+        <path d="M17 33q7 1 11 7m19-7q-7 1-11 7M32 15l2 5-2 5-2-5Z"/>
+      </svg>
+      <div>
+        <h1>Leviathan</h1>
+        <div class="subtitle">The four elements</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="tour" title="Start guided flight (T)" aria-label="Guided flight" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="m3 11 18-8-7 18-3-7-8-3Zm8 3L21 3"/></svg>
+        <span>Tour</span>
+      </button>
+      <button id="sound" title="Toggle sound (M)" aria-label="Sound" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/><path class="off" d="M3 21 21 3"/></svg>
+      </button>
+      <button id="pause" title="Pause (Space)" aria-label="Pause">
+        <svg viewBox="0 0 24 24"><path class="off" d="M8 5v14m8-14v14"/><path class="on" d="M6 4v16l13-8Z"/></svg>
+      </button>
+    </div>
+  </header>
+  <div id="charge" aria-hidden="true"></div>
+  <footer>
+    <div class="caption" aria-live="polite"></div>
+    <nav aria-label="Choose an element">
+      <button data-id="1" style="--hue:#ff9959" title="Fire (1)">
+        <svg viewBox="0 0 32 32"><defs><linearGradient id="red" x2="0" y2="1"><stop stop-color="#ffe799"/><stop offset="1" stop-color="#ff4c23"/></linearGradient></defs>
+          <path fill="url(#red)" d="M13 1c3 9-7 10-5 17-2-1-2-3-2-5C-1 26 15 36 24 26c6-7 0-13-1-16 0 4-2 5-3 5C22 10 18 4 13 1Z"/>
+          <path fill="#fff1a7" d="M16 14c1 6-7 8-3 13q4 5 8-1c2-4-3-8-5-12Z"/>
+        </svg>Fire
+      </button>
+      <button data-id="2" style="--hue:#67daff" title="Water (2)">
+        <svg viewBox="0 0 32 32"><defs><linearGradient id="blue" x2=".4" y2="1"><stop stop-color="#c5ffff"/><stop offset="1" stop-color="#1d9bec"/></linearGradient></defs>
+          <path fill="url(#blue)" d="M16 1C13 9 5 13 5 20a11 11 0 0 0 22 0C27 13 19 8 16 1Z"/>
+          <path fill="#167cd5" d="M17 9c0 12-10 10-7 16 5 8 22-1 7-16Z"/>
+          <path fill="#ceffff" d="M22 18q-1 6-8 9c5 2 11-2 8-9Z"/>
+        </svg>Water
+      </button>
+      <button data-id="0" style="--hue:#efcf8e" title="All elements (Esc)" aria-label="All elements" aria-pressed="true">
+        <svg viewBox="0 0 52 52" class="compass">
+          <circle cx="26" cy="26" r="21" stroke-dasharray="1 3.124"/>
+          <circle cx="26" cy="26" r="17"/>
+          <path d="M26 1 30 22 51 26 30 30 26 51 22 30 1 26 22 22Z"/>
+          <path d="m26 17 10-1-1 10 1 10-10-1-10 1 1-10-1-10Z" transform="rotate(45 26 26)"/>
+          <path fill="currentColor" d="m26 18 3 5 5 3-5 3-3 5-3-5-5-3 5-3Z"/>
+        </svg>
+      </button>
+      <button data-id="3" style="--hue:#a7da7a" title="Earth (3)">
+        <svg viewBox="0 0 32 32">
+          <path fill="#64a76b" d="M1 27 9 11 12 16 17 5 24 18 26 15 32 27Z"/>
+          <path fill="#b9e77d" d="M1 27 9 11 6 23 12 16 17 5 16 14 9 27ZM20 26l6-11-1 7Z"/>
+          <path fill="#eaffce" d="m11 18 6-13 5 10-5-4-1 3-1-1Z"/>
+        </svg>Earth
+      </button>
+      <button data-id="4" style="--hue:#e5e3ff" title="Air (4)">
+        <svg viewBox="0 0 32 32" class="wind">
+          <path d="M2 12h14a4 4 0 1 0-4-4M5 17h20a4 4 0 1 0-4-4M2 22h13a3.5 3.5 0 1 1-3.5 3.5"/>
+        </svg>Air
+      </button>
+    </nav>
+    <div class="hint">Drag to orbit <i></i> Hold to awaken</div>
+  </footer>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
