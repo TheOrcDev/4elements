@@ -74,6 +74,27 @@ try {
       await frame.locator("canvas").first().waitFor({ timeout: 40_000 });
       await page.waitForTimeout(2500);
 
+      if (model === "gpt-6.3-astra") {
+        const selector = page.locator('[aria-label="Model selector"]');
+        const showcase = page.getByRole("button", {
+          name: "Astra going nuts",
+          pressed: true,
+        });
+        const labels = await selector.locator("button").allTextContents();
+        const bonusInGrid = labels.some((label) =>
+          ["Leviathan", "Astra going nuts", "GPT-6.3 Astra"].includes(label)
+        );
+        if (
+          bonusInGrid ||
+          !labels.includes("Astra 6.3 Max") ||
+          !(await showcase.isVisible())
+        ) {
+          failures.push(
+            `${viewport.name}: the Astra showcase must stay separate from the original benchmark`
+          );
+        }
+      }
+
       const canvas = await page
         .frames()
         .find((candidate) => candidate.url().includes(`/models/${model}/`))

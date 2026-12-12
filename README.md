@@ -28,7 +28,6 @@
 | Sol 6.2 Ultra | Ultra | 14m 16s | [`apps/sol-6.2-ultra`](apps/sol-6.2-ultra) |
 | Astra 6.2 Ultra | Ultra | 39m 53s | [`apps/astra-6.2-ultra`](apps/astra-6.2-ultra) |
 | Astra 6.3 Max | Max | 11m 9s | [`apps/astra-6.3-max`](apps/astra-6.3-max) |
-| GPT-6.3 Astra | Max | 12m 35s | [`apps/gpt-6.3-astra`](apps/gpt-6.3-astra) |
 | GPT-6 Astra | Ultra | 21m 52s | [`apps/gpt-6-astra`](apps/gpt-6-astra) |
 | Sol Ultra | Ultra | 25m | [`apps/sol-ultra`](apps/sol-ultra) |
 | Gemini 3.8 Flash | High | 35m 56s | [`apps/gemini-3.8-flash`](apps/gemini-3.8-flash) |
@@ -94,8 +93,6 @@ Every model except Muse Wonder ran at the highest reasoning setting it offers, s
 
 **Astra 6.3 Max** places four sculptures above a reflective floor. Sparks rise from the flame, droplets break away from a sphere of water, grass grows on a floating rock, and ribbons trace the wind. Select a sculpture to rotate it and hear its sound.
 
-**GPT-6.3 Astra** builds Leviathan, a celestial whale with a forest on its back. Koi climb waterfalls that stream from its cliffs, fire trails from its flukes and gulls circle the whirlwind rising from its blowhole. Fly to each element to hear its part in a procedural score.
-
 **GPT-6 Astra** frames the elements as an editorial observatory, with a card index, an atmosphere slider driving element intensity, and pause and reset over a live FPS readout.
 
 **Sol Ultra** presents the elements as a field guide, each with its own bloom-lit composition.
@@ -103,6 +100,12 @@ Every model except Muse Wonder ran at the highest reasoning setting it offers, s
 **Muse Wonder** wrote its whole app in a single reply through Vercel AI Gateway, with no tools to run or test it, and the app built and ran on the first try. It sets four shader orbs on glowing pedestals under one starfield: a noise-displaced plasma ball wrapped in flame particles, a fresnel wave shell with orbiting droplets, a low-poly planet with crystals and pines, and a glass core inside a tornado of wind particles, all through an unreal bloom pass, with a dock, info panels and an auto-tour.
 
 Each app's own README documents how that model built its scenes.
+
+## Astra going nuts
+
+Choose **Astra going nuts** above the provider tabs to open [Leviathan](apps/gpt-6.3-astra), a bonus scene outside the benchmark. Press the button again to return to the previous model. The original **Astra 6.3 Max** entry stays in the OpenAI tab.
+
+**GPT-6.3 Astra** builds Leviathan, a celestial whale with a forest on its back. Koi climb waterfalls that stream from its cliffs, fire trails from its flukes and gulls circle the whirlwind rising from its blowhole. Fly to each element to hear its part in a procedural score.
 
 ## How it works
 
@@ -199,7 +202,7 @@ apps/gpt-6.1-sol      GPT-6.1 Sol's Four Elements app
 apps/sol-6.2-ultra    Sol 6.2 Ultra's Four Elements app
 apps/astra-6.2-ultra  Astra 6.2 Ultra's Four Elements app
 apps/astra-6.3-max    Astra 6.3 Max's Four Elements app
-apps/gpt-6.3-astra    GPT-6.3 Astra's Four Elements app
+apps/gpt-6.3-astra    Leviathan, a bonus scene outside the benchmark
 apps/muse-wonder      Muse Wonder's Four Elements app
 tests/visual          Playwright smoke test and generated screenshots
 ```

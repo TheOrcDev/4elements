@@ -2,8 +2,9 @@ import { ArrowSquareOutIcon } from "@phosphor-icons/react";
 import { Analytics } from "@vercel/analytics/react";
 import { useQueryState } from "nuqs";
 import { NuqsAdapter } from "nuqs/adapters/react";
-import { StrictMode, useState } from "react";
+import { StrictMode, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { AstraShowcase } from "@/components/astra-showcase";
 import { GithubStars } from "@/components/github-stars";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -12,6 +13,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import "./styles.css";
 
 const REPO = "TheOrcDev/4elements";
+const showcaseId = "gpt-6.3-astra";
 
 type ModelName =
   | "opus-5"
@@ -38,7 +40,7 @@ type ModelName =
   | "sol-6.2-ultra"
   | "astra-6.2-ultra"
   | "astra-6.3-max"
-  | "gpt-6.3-astra"
+  | typeof showcaseId
   | "haiku-5.5"
   | "muse-wonder"
   | "fable-5.2"
@@ -350,8 +352,8 @@ const modelOptions: readonly ModelOption[] = [
       "Click an element or press 1–4 to explore it. Drag to rotate, use ← and → to switch elements, and press Esc to return. Space pauses motion and M toggles sound.",
   },
   {
-    label: "GPT-6.3 Astra",
-    value: "gpt-6.3-astra",
+    label: "Leviathan",
+    value: showcaseId,
     provider: "openai",
     effort: "Max",
     effortDetail: "Effort tier: max",
@@ -485,6 +487,9 @@ function App() {
     clearOnDefault: false,
   });
   const selectedModel = isModelName(modelQuery) ? modelQuery : defaultModel;
+  const isShowcase = selectedModel === showcaseId;
+  const [returnModel, setReturnModel] = useState<ModelName>("astra-6.3-max");
+  const stage = useRef<HTMLElement>(null);
   const activeModel =
     modelOptions.find((model) => model.value === selectedModel) ??
     modelOptions[0];
@@ -495,7 +500,7 @@ function App() {
     getModelProvider(selectedModel)
   );
   const filteredModelOptions = modelOptions.filter(
-    (model) => model.provider === selectedProvider
+    (model) => model.value !== showcaseId && model.provider === selectedProvider
   );
 
   const sceneUrl = `${import.meta.env.BASE_URL}models/${selectedModel}/index.html`;
@@ -505,6 +510,21 @@ function App() {
       setIsSceneReady(false);
       setModelQuery(model);
       setSelectedProvider(getModelProvider(model));
+    }
+  };
+
+  const toggleShowcase = () => {
+    if (isShowcase) {
+      loadModel(returnModel);
+    } else {
+      setReturnModel(selectedModel);
+      loadModel(showcaseId);
+    }
+    if (window.matchMedia("(max-width: 47.99rem)").matches) {
+      // The provider grid above the scene can change height on selection.
+      requestAnimationFrame(() =>
+        stage.current?.scrollIntoView({ block: "end" })
+      );
     }
   };
 
@@ -528,6 +548,8 @@ function App() {
           </div>
           <GithubStars repo={REPO} />
         </header>
+
+        <AstraShowcase active={isShowcase} onToggle={toggleShowcase} />
 
         <Separator />
 
@@ -570,41 +592,49 @@ function App() {
               </ToggleGroupItem>
             ))}
           </ToggleGroup>
-          <dl className="grid grid-cols-2 gap-3 rounded-md border border-border bg-muted/40 px-3 py-2">
-            <div className="flex flex-col gap-0.5">
-              <dt className="font-bold text-muted-foreground text-xs uppercase tracking-normal">
-                Reasoning
-              </dt>
-              <dd
-                className="font-medium text-sm"
-                title={activeModel.effortDetail}
-              >
-                {activeModel.effort}
-              </dd>
-            </div>
-            <div className="flex flex-col gap-0.5">
-              <dt className="font-bold text-muted-foreground text-xs uppercase tracking-normal">
-                Time to build
-              </dt>
-              <dd className="font-medium text-sm">{activeModel.duration}</dd>
-            </div>
-            {activeModel.cost ? (
+          {isShowcase ? (
+            <h2 className="font-heading font-semibold text-lg">
+              {activeModel.label}
+            </h2>
+          ) : (
+            <dl className="grid grid-cols-2 gap-3 rounded-md border border-border bg-muted/40 px-3 py-2">
               <div className="flex flex-col gap-0.5">
                 <dt className="font-bold text-muted-foreground text-xs uppercase tracking-normal">
-                  Cost
+                  Reasoning
                 </dt>
-                <dd className="font-medium text-sm">{activeModel.cost}</dd>
+                <dd
+                  className="font-medium text-sm"
+                  title={activeModel.effortDetail}
+                >
+                  {activeModel.effort}
+                </dd>
               </div>
-            ) : null}
-            {activeModel.builtWith ? (
-              <div className="col-span-2 flex flex-col gap-0.5">
+              <div className="flex flex-col gap-0.5">
                 <dt className="font-bold text-muted-foreground text-xs uppercase tracking-normal">
-                  Built with
+                  Time to build
                 </dt>
-                <dd className="font-medium text-sm">{activeModel.builtWith}</dd>
+                <dd className="font-medium text-sm">{activeModel.duration}</dd>
               </div>
-            ) : null}
-          </dl>
+              {activeModel.cost ? (
+                <div className="flex flex-col gap-0.5">
+                  <dt className="font-bold text-muted-foreground text-xs uppercase tracking-normal">
+                    Cost
+                  </dt>
+                  <dd className="font-medium text-sm">{activeModel.cost}</dd>
+                </div>
+              ) : null}
+              {activeModel.builtWith ? (
+                <div className="col-span-2 flex flex-col gap-0.5">
+                  <dt className="font-bold text-muted-foreground text-xs uppercase tracking-normal">
+                    Built with
+                  </dt>
+                  <dd className="font-medium text-sm">
+                    {activeModel.builtWith}
+                  </dd>
+                </div>
+              ) : null}
+            </dl>
+          )}
           <p className="text-muted-foreground text-sm">{activeModel.summary}</p>
         </section>
 
@@ -629,6 +659,7 @@ function App() {
         aria-label="Interactive 3D scene viewport"
         className="relative h-[58dvh] min-w-0 bg-background md:h-dvh"
         data-scene-stage
+        ref={stage}
       >
         {/* Each model app draws its own title and HUD, so the shell stays out
             of the viewport apart from the load state. */}
